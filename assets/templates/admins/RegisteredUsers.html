@@ -1,0 +1,262 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Churn Prediction | Admin - User List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="{% static 'css/font-awesome.min.css' %}">
+
+    <!-- Custom CSS -->
+    <style>
+        /* RESET */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #020617, #0f172a);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            color: #60a5fa;
+            font-size: 1.6rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: #e5e7eb;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(96,165,250,0.2);
+        }
+
+        .btn-logout {
+            background: linear-gradient(45deg, #2563eb, #60a5fa);
+            color: #fff;
+            border-radius: 20px;
+            padding: 8px 18px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: linear-gradient(45deg, #1e40af, #2563eb);
+        }
+
+        /* MAIN CONTENT */
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .card-header {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            color: #93c5fd;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        table th, table td {
+            padding: 12px 15px;
+            text-align: center;
+        }
+
+        table th {
+            background: rgba(255,255,255,0.1);
+            color: #93c5fd;
+            font-weight: 600;
+        }
+
+        table td {
+            background: rgba(255,255,255,0.02);
+            color: #e5e7eb;
+        }
+
+        table tr:nth-child(odd) td {
+            background: rgba(255,255,255,0.03);
+        }
+
+        table tr:hover td {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.01);
+            box-shadow: 0 0 10px rgba(147,197,253,0.3);
+        }
+
+        /* Status Badges */
+        .status-waiting {
+            background: #f59e0b;
+            color: #1f2937;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #65a30d;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* Action Buttons */
+        .btn-action {
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .btn-activate {
+            background: linear-gradient(45deg, #22d3ee, #3b82f6);
+        }
+
+        .btn-activate:hover {
+            background: linear-gradient(45deg, #0ea5e9, #2563eb);
+        }
+
+        .btn-delete {
+            background: linear-gradient(45deg, #ef4444, #f87171);
+        }
+
+        .btn-delete:hover {
+            background: linear-gradient(45deg, #b91c1c, #ef4444);
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(0,0,0,0.6);
+            padding: 15px;
+            text-align: center;
+            color: #cbd5f5;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links { flex-direction: column; gap: 10px; }
+            main { padding: 20px 10px; }
+            table th, table td { padding: 8px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>Churn Prediction</h2>
+        <div class="nav-links">
+            <a href="{% url 'AdminHome' %}">Home</a>
+            <a href="{% url 'ViewRegisteredUsers' %}">User Details</a>
+            <form action="{% url 'index' %}" method="POST" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-logout">Logout</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <div class="card">
+            <div class="card-header">Registered Users</div>
+            <div class="card-body">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sno</th>
+                            <th>Name</th>
+                            <th>Login Id</th>
+                            <th>Mobile</th>
+                            <th>Email</th>
+                            
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in data %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ user.name }}</td>
+                            <td>{{ user.loginid }}</td>
+                            <td>{{ user.mobile }}</td>
+                            <td>{{ user.email }}</td>
+                            
+                            <td>
+                                {% if user.status == 'waiting' %}
+                                    <span class="status-waiting">Waiting</span>
+                                {% else %}
+                                    <span class="status-active">Activated</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if user.status == 'waiting' %}
+                                    <a class="btn-action btn-activate" href="{% url 'AdminActivateUser' user.id %}">Activate</a>
+                                {% endif %}
+                                <a class="btn-action btn-delete" href="{% url 'AdminDeleteUser' user.id %}">Delete</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2025 Customer Churn Prediction | Admin Panel
+    </footer>
+
+</body>
+</html>

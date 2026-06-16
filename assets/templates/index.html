@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    Customer Churn Prediction
+{% endblock %}
+
+{% block home_page %}
+    active
+{% endblock %}
+
+{% block content %}
+    <style>
+        /* Custom styles for the content section */
+        .churn-section {
+            padding: 60px 20px;
+            background: transparent; /* No background color, rely on base.html */
+            margin: 50px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .churn-section h1 {
+            font-family: 'Alegreya Sans', sans-serif;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(37, 99, 235, 0.5); /* Neon glow on text */
+        }
+        .churn-section p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            color: #e5e7eb;
+            font-family: 'Open Sans', sans-serif;
+        }
+        .churn-section i {
+            font-size: 3rem;
+            color: #60a5fa; /* Light blue for digital art vibe */
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(96, 165, 250, 0.7); /* Neon glow on icon */
+        }
+        .churn-section .btn-primary {
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 0 10px rgba(37, 99, 235, 0.5); /* Glow on button */
+        }
+        @media (max-width: 768px) {
+            .churn-section {
+                padding: 40px 15px;
+                margin: 30px 15px;
+            }
+            .churn-section h1 {
+                font-size: 2rem;
+            }
+            .churn-section p {
+                font-size: 1rem;
+            }
+            .churn-section i {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+
+    <section class="churn-section wow fadeIn" data-wow-delay="0.2s">
+        <div class="container">
+            <i class="fa fa-signal"></i>
+            <h1>Why Predict Customer Churn?</h1>
+            <p>
+                In the telecom industry, retaining customers is key to success. Our advanced machine learning models analyze usage patterns, billing data, and customer behavior to predict churn with precision, helping you take proactive steps to keep your subscribers.
+            </p>
+            <a href="https://ieeexplore.ieee.org/document/9445171/" target="_blank" class="btn btn-primary">Learn More</a>
+        </div>
+    </section>
+{% endblock %}

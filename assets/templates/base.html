@@ -1,0 +1,217 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Churn Prediction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #020617, #0f172a);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            color: #60a5fa;
+            font-size: 1.6rem;
+        }
+
+        .nav-links a {
+            color: #e5e7eb;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+
+        .btn {
+            padding: 8px 18px;
+            border-radius: 20px;
+            background: linear-gradient(45deg, #2563eb, #60a5fa);
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: linear-gradient(45deg, #1e40af, #2563eb);
+        }
+
+        /* HERO */
+        .hero {
+            padding: 120px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: auto;
+            margin-bottom: 30px;
+            color: #cbd5f5;
+        }
+
+        /* FEATURES */
+        .features {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            padding: 40px 20px;
+            flex-wrap: wrap;
+        }
+
+        .feature-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 15px;
+            width: 280px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-8px);
+        }
+
+        .feature-box h3 {
+            margin-bottom: 10px;
+            color: #93c5fd;
+        }
+
+        .feature-box p {
+            color: #e5e7eb;
+            font-size: 0.95rem;
+        }
+
+        /* CONTENT */
+        .content {
+            background: #ffffff;
+            color: #111827;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: auto;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            text-align: center;
+            color: #cbd5f5;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>Churn Prediction</h2>
+        <div class="nav-links">
+            <a href="{%url 'index'%}">Home</a>
+            <a href="{%url 'UserLogin'%}">User Login</a>
+            <a href="{%url 'AdminLogin'%}">Admin Login</a>
+            <a href="{%url 'UserRegister'%}" class="btn">Register</a>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Customer Churn Prediction</h1>
+        <p>
+            Predict customer churn using Machine Learning models  
+            and take proactive actions to retain valuable customers.
+        </p>
+        
+<a href="{% static 'basepaper.pdf' %}" target="_blank" class="btn" style="text-decoration: none; color: white;">
+    Start Prediction
+</a>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <div class="feature-box">
+            <h3>High Accuracy</h3>
+            <p>Uses advanced ML models for accurate churn prediction.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Business Insight</h3>
+            <p>Identify at-risk customers before they leave.</p>
+        </div>
+        <div class="feature-box">
+            <h3>Easy to Use</h3>
+            <p>Simple interface for users and administrators.</p>
+        </div>
+    </section>
+
+    <!-- CONTENT AREA -->
+    <div class="content">
+        <h2>About the Project</h2>
+        <p>
+            Customer churn prediction is a critical task in the telecom industry.
+            This system uses machine learning algorithms to analyze customer data
+            and predict whether a customer is likely to leave the service.
+        </p>
+        <br>
+        <p>
+            By predicting churn early, companies can take preventive actions
+            such as personalized offers, better support, and loyalty programs.
+        </p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2025 Customer Churn Prediction | Machine Learning Project
+    </footer>
+
+</body>
+</html>

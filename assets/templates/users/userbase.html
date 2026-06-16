@@ -1,0 +1,177 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Churn Prediction | User</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700" rel="stylesheet">
+
+    <style>
+        /* RESET */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #020617, #0f172a);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR (Admin Style) */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            color: #60a5fa;
+            font-size: 1.6rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: #e5e7eb;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(96,165,250,0.2);
+        }
+
+        .btn-logout {
+            background: linear-gradient(45deg, #2563eb, #60a5fa);
+            color: #fff;
+            border-radius: 20px;
+            padding: 8px 18px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: linear-gradient(45deg, #1e40af, #2563eb);
+        }
+
+        /* MAIN CONTENT */
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .welcome-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .welcome-box h1 {
+            color: #93c5fd;
+            margin-bottom: 15px;
+        }
+
+        .welcome-box p {
+            font-size: 1.05rem;
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
+
+        .action-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 30px;
+            border-radius: 30px;
+            background: linear-gradient(45deg, #2563eb, #60a5fa);
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: linear-gradient(45deg, #1e40af, #2563eb);
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+        footer {
+            background: rgba(0,0,0,0.6);
+            padding: 15px;
+            text-align: center;
+            color: #cbd5f5;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+            main {
+                padding: 20px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>Churn Prediction</h2>
+    <div class="nav-links">
+        <a href="{% url 'UserHome' %}">Home</a>
+        <a href="{% url 'DatasetView' %}">Dataset</a>
+        <a href="{% url 'training' %}">Training</a>
+        <a href="{% url 'prediction' %}">Predict</a>
+        <a href="{% url 'index' %}" class="btn-logout">Logout</a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+    <div class="welcome-box">
+        <h1>Welcome to the User Dashboard</h1>
+        <p>
+            This dashboard allows you to explore the customer churn dataset,
+            train machine learning models, and predict whether a customer is
+            likely to churn.
+        </p>
+        <p style="margin-top: 15px;">
+            Use the navigation bar above to move between dataset visualization,
+            model training, and churn prediction.
+        </p>
+
+        <a href="{% url 'prediction' %}" class="action-btn">Start Prediction</a>
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+    © 2025 Customer Churn Prediction | User Panel
+</footer>
+
+</body>
+</html>

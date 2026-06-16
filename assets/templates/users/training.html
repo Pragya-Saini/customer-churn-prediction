@@ -1,0 +1,252 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Churn Prediction | Training Results</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #020617, #0f172a);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            color: #60a5fa;
+            font-size: 1.6rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            color: #e5e7eb;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: rgba(96,165,250,0.2);
+        }
+
+        .btn-logout {
+            background: linear-gradient(45deg, #2563eb, #60a5fa);
+            padding: 8px 18px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* MAIN */
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #93c5fd;
+            margin-bottom: 30px;
+        }
+
+        /* CARDS */
+        .card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #93c5fd;
+        }
+
+        .card p {
+            margin-bottom: 8px;
+            color: #e5e7eb;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        /* TABLE */
+        .table-box {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            text-align: center;
+        }
+
+        th {
+            background: rgba(96,165,250,0.25);
+            color: #fff;
+        }
+
+        /* FEATURES */
+        ul {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            list-style: none;
+        }
+
+        ul li {
+            background: rgba(255,255,255,0.08);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* ALERT */
+        .alert {
+            background: rgba(96,165,250,0.15);
+            border-left: 5px solid #60a5fa;
+            padding: 20px;
+            border-radius: 10px;
+            color: #e5e7eb;
+        }
+
+        footer {
+            background: rgba(0,0,0,0.6);
+            text-align: center;
+            padding: 15px;
+            color: #cbd5f5;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>Churn Prediction</h2>
+    <div class="nav-links">
+        <a href="{% url 'UserHome' %}">Home</a>
+        <a href="{% url 'DatasetView' %}">Dataset</a>
+        <a href="{% url 'training' %}">Training</a>
+        <a href="{% url 'prediction' %}">Predict</a>
+        <a href="{% url 'index' %}" class="btn-logout">Logout</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+    <h1>Model Training Results</h1>
+
+    <!-- BEST MODEL -->
+    <div class="card">
+        <h3 class="card-title">Best Model – Weighted Ensemble (EEP)</h3>
+        <p><strong>Accuracy:</strong> {{ acc|floatformat:2 }}</p>
+        <p><strong>Cohen Kappa:</strong> {{ kappa|floatformat:2 }}</p>
+        <p>
+            This ensemble combines ANN, Random Forest, XGBoost, and KNN
+            using a weighted strategy as proposed in IEEE literature.
+        </p>
+    </div>
+
+    <!-- INDIVIDUAL MODELS -->
+    <div class="grid">
+
+        <div class="card">
+            <h3 class="card-title">Artificial Neural Network (ANN)</h3>
+            <p>Accuracy: {{ ann_acc|floatformat:2 }}</p>
+            <p>Precision: {{ ann_precision|floatformat:2 }}</p>
+            <p>Recall: {{ ann_recall|floatformat:2 }}</p>
+            <p>F1-Score: {{ ann_f1|floatformat:2 }}</p>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title">Random Forest</h3>
+            <p>Accuracy: {{ rf_acc|floatformat:2 }}</p>
+            <p>Precision: {{ rf_precision|floatformat:2 }}</p>
+            <p>Recall: {{ rf_recall|floatformat:2 }}</p>
+            <p>F1-Score: {{ rf_f1|floatformat:2 }}</p>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title">XGBoost</h3>
+            <p>Accuracy: {{ xgb_acc|floatformat:2 }}</p>
+            <p>Precision: {{ xgb_precision|floatformat:2 }}</p>
+            <p>Recall: {{ xgb_recall|floatformat:2 }}</p>
+            <p>F1-Score: {{ xgb_f1|floatformat:2 }}</p>
+        </div>
+
+        <div class="card">
+            <h3 class="card-title">KNN</h3>
+            <p>Accuracy: {{ knn_acc|floatformat:2 }}</p>
+            <p>Precision: {{ knn_precision|floatformat:2 }}</p>
+            <p>Recall: {{ knn_recall|floatformat:2 }}</p>
+            <p>F1-Score: {{ knn_f1|floatformat:2 }}</p>
+        </div>
+
+    </div>
+
+    <!-- CLASSIFICATION REPORT -->
+    <div class="card">
+        <h3 class="card-title">Weighted Ensemble – Classification Report</h3>
+        <div class="table-box">
+            {{ nb|safe }}
+        </div>
+    </div>
+
+
+
+    <!-- JUSTIFICATION -->
+    <div class="alert">
+        <strong>Model Justification (IEEE):</strong><br><br>
+        The ensemble integrates ANN, Random Forest, XGBoost, and KNN
+        using a weighted averaging strategy, improving robustness,
+        reducing variance, and achieving higher generalization accuracy.
+    </div>
+
+</main>
+
+<footer>
+    © 2025 Customer Churn Prediction | User Panel
+</footer>
+
+</body>
+</html>
